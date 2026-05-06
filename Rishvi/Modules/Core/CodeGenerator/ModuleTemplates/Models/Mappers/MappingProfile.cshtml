@@ -1,0 +1,20 @@
+﻿using AutoMapper;
+using Rishvi.Modules.@(Model.Module).Models.DTOs;
+using Rishvi.Modules.@(Model.Module).Services;
+
+namespace Rishvi.Modules.@(Model.Module).Models.Mappers
+{
+	public class @(Model.Model)MappingProfile : Profile
+	{
+		public @(Model.Model)MappingProfile()
+		{
+			// Create
+			CreateMap<@(Model.Model)CreateDto, @(Model.Model)>();
+
+			// Edit
+			CreateMap<@(Model.Model)EditDto, @(Model.Model)>();
+
+			CreateMap<@(Model.Model), @(Model.Model)EditDto>();
+		}
+	}
+}

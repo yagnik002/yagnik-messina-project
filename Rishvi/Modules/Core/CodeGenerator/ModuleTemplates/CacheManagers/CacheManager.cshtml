@@ -1,0 +1,14 @@
+﻿using Z.EntityFramework.Plus;
+
+namespace Rishvi.Modules.@(Model.Module).CacheManagers
+{
+	public static class @(Model.Model)CacheManager
+	{
+		public static void ClearCache()
+		{
+			QueryCacheManager.ExpireTag(Name);
+		}
+
+		public static string Name { get; set; } = "@(Model.Model)";
+	}
+}

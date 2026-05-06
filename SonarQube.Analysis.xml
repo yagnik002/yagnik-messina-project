@@ -1,0 +1,8 @@
+<!-- 
+  This configuration excludes the LinnworksAPI, and LinnworksMacroHelpers directory from SonarQube code analysis.
+  The exclusion is applied because we are not actively working with the Linnworks-related code.
+  Instead, we are consuming it as a third-party dependency, and it does not require scanning.
+-->
+<SonarQubeAnalysisProperties>
+  <Property Name="sonar.exclusions">**/LinnworksAPI/**,**/LinnworksMacroHelpers/**</Property>
+</SonarQubeAnalysisProperties>

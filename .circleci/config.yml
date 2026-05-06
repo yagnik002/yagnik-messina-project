@@ -1,0 +1,277 @@
+version: 2.1
+
+# Define the jobs we want to run for this project
+jobs:
+
+#backend staging
+  backendbuildstaging:
+    docker:
+      - image: cimg/base:2024.01
+    working_directory: ~/repo
+    steps:
+      - checkout
+
+      - run:
+          name: Install dependencies and Sonar Scanner
+          command: |
+            sudo apt update -y
+            sudo apt install -y unzip openjdk-17-jre openssh-client rsync lftp sshpass sed curl jq
+            
+            # Install Microsoft .NET SDK
+            wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+            sudo dpkg -i packages-microsoft-prod.deb
+            sudo apt-get update
+            sudo apt-get install -y dotnet-sdk-8.0
+
+            # Install SonarScanner
+            wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-5.0.1.3006-linux.zip
+            unzip sonar-scanner-cli-5.0.1.3006-linux.zip
+            sudo mv sonar-scanner-5.0.1.3006-linux /opt/sonar-scanner
+            sudo ln -s /opt/sonar-scanner/bin/sonar-scanner /usr/local/bin/sonar-scanner
+
+      - run:
+          name: Run Sonar Scan
+          command: |
+            cd ./Rishvi
+            sonar-scanner \
+              -Dsonar.projectKey=appsrishvi_messina-hembry-backend \
+              -Dsonar.sources=. \
+              -Dsonar.host.url=https://sonar.rishvi.app \
+              -Dsonar.login=${SONAR_TOKEN} \
+              -Dsonar.newCode.period=30d
+
+      - run:
+          name: Validate total issue count from SonarQube
+          command: |
+            cd ./Rishvi
+            CE_TASK_ID=$(curl -s -u ${SONAR_TOKEN}: "https://sonar.rishvi.app/api/ce/component?component=appsrishvi_messina-hembry-backend" | jq -r '.queue[0].id // .current.id')
+            echo "CE_TASK_ID is: $CE_TASK_ID"
+            sleep 10
+
+            while true; do
+              STATUS_RESPONSE=$(curl -s -u ${SONAR_TOKEN}: "https://sonar.rishvi.app/api/ce/task?id=${CE_TASK_ID}")
+              STATUS=$(echo $STATUS_RESPONSE | jq -r .task.status)
+              echo "Current status of sonarQube analysis: $STATUS"
+
+              if [ "$STATUS" == "SUCCESS" ]; then
+                ANALYSIS_ID=$(echo $STATUS_RESPONSE | jq -r .task.analysisId)
+                break
+              elif [ "$STATUS" == "FAILED" ]; then
+                echo "SonarQube analysis failed!"
+                exit 1
+              fi
+              sleep 5
+            done
+
+              QG_STATUS_RESPONSE=$(curl -s -u ${SONAR_TOKEN}: "https://sonar.rishvi.app/api/qualitygates/project_status?analysisId=${ANALYSIS_ID}")
+              QG_STATUS=$(echo $QG_STATUS_RESPONSE | jq -r .projectStatus.status)
+
+              echo "Quality Gate status: $QG_STATUS"
+
+              if [ "$QG_STATUS" != "OK" ]; then
+                echo "Quality Gate failed!"
+                exit 1
+              else
+                echo "Quality Gate passed!"
+              fi
+
+      - run:
+          name: Restore & Build
+          command: |
+            cd ./Rishvi
+            dotnet nuget add source "https://nuget.pkg.github.com/vkrishvi/index.json" --name github --username vkrishvi --password $GITHUB_TOKEN --store-password-in-clear-text
+            dotnet restore
+            dotnet build -c Release /p:EnvironmentName=Development /p:Configuration=Release /p:LangVersion=latest
+
+          environment:
+            PASSWORD: $GITHUB_TOKEN
+
+      - add_ssh_keys:
+          fingerprints:
+            - "1a:db:c7:fd:05:51:2f:97:f6:7a:3c:83:b9:67:e8:8a"
+
+      - run:
+          name: copy contents
+          command: |
+               cd ./Rishvi/bin/Release/net8.0/
+               sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no root@88.208.215.191 "rm -rf /var/apps/messinahembry-staging/*"
+               sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no -r ./*  root@88.208.215.191:/var/apps/messinahembry-staging/
+               sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no root@88.208.215.191 "cp -f /var/apps/appsettings_files/stage/appsettings.json /var/apps/messinahembry-staging/"
+
+          environment:
+            PASSWORD: $PASSWORD
+
+      - run:
+          name: server_restart
+          command: |
+                 ssh root@88.208.215.191 "sudo systemctl restart messinahembry-staging-app.service"
+           
+
+#backend prod
+  backendbuildprod:
+    docker:
+      - image: cimg/base:2024.01
+    working_directory: ~/repo
+    steps:
+      - checkout
+      
+      - run:
+          name : Install dependencies
+          command: | 
+                   cd Rishvi
+                   sudo apt update -y
+                   sudo apt install -y openssh-client rsync lftp sshpass sed
+                   # Install Microsoft package feed
+                   wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+                   sudo dpkg -i packages-microsoft-prod.deb
+                   sudo apt-get update
+                   # Install .NET 8 SDK
+                   sudo apt-get install -y dotnet-sdk-8.0
+                   dotnet nuget add source "https://nuget.pkg.github.com/vkrishvi/index.json" --name github --username vkrishvi --password YOUR_GITHUB_PAT_HERE --store-password-in-clear-text
+                   dotnet restore
+                   dotnet build -c Release /p:EnvironmentName=Production /p:Configuration=Release /p:LangVersion=latest
+                    
+      - add_ssh_keys:
+          fingerprints:
+            - "1a:db:c7:fd:05:51:2f:97:f6:7a:3c:83:b9:67:e8:8a"
+
+      - run:
+          name: copy contents
+          command: |
+               cd ./Rishvi/bin/Release/net8.0/
+               sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no root@88.208.215.191 "rm -rf /var/apps/messinahembry/*"
+               sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no -r ./* root@88.208.215.191:/var/apps/messinahembry/
+               sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no root@88.208.215.191 "cp -f /var/apps/appsettings_files/prod/appsettings.json /var/apps/messinahembry/"
+          environment:
+            PASSWORD: $PASSWORD
+             
+      - run:
+          name: server_restart
+          command: |
+                 ssh root@88.208.215.191 "sudo systemctl restart messinahembry-app.service"
+
+
+#backend dev
+  
+  backendbuilddev:
+    docker:
+      - image: cimg/base:2024.01
+    working_directory: ~/repo
+    steps:
+      - checkout
+
+      - run:
+          name: Install dependencies and Sonar Scanner
+          command: |
+            sudo apt update -y
+            sudo apt install -y unzip openjdk-17-jre openssh-client rsync lftp sshpass sed curl jq
+            
+            # Install Microsoft .NET SDK
+            wget https://packages.microsoft.com/config/ubuntu/20.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb
+            sudo dpkg -i packages-microsoft-prod.deb
+            sudo apt-get update
+            sudo apt-get install -y dotnet-sdk-8.0
+
+            # Install SonarScanner
+            dotnet tool install --global dotnet-sonarscanner
+            echo 'export PATH="$PATH:/home/circleci/.dotnet/tools"' >> $BASH_ENV
+            source $BASH_ENV
+
+      - run:
+          name: Run Sonar Scan
+          command: |
+            cd ./Rishvi
+            export PATH="$PATH:/home/circleci/.dotnet/tools"
+            dotnet sonarscanner begin \
+              /k:"appsrishvi_messina-hembry-backend" \
+              /d:sonar.host.url="https://sonar.rishvi.app" \
+              /d:sonar.login="${SONAR_TOKEN}" \
+              /d:sonar.newCode.period="1d" \
+
+      - run:
+          name: Validate total issue count from SonarQube
+          command: |
+            cd ./Rishvi
+            CE_TASK_ID=$(curl -s -u ${SONAR_TOKEN}: "https://sonar.rishvi.app/api/ce/component?component=appsrishvi_messina-hembry-backend" | jq -r '.queue[0].id // .current.id')
+            echo "CE_TASK_ID is: $CE_TASK_ID"
+            sleep 10
+
+            while true; do
+              STATUS_RESPONSE=$(curl -s -u ${SONAR_TOKEN}: "https://sonar.rishvi.app/api/ce/task?id=${CE_TASK_ID}")
+              STATUS=$(echo $STATUS_RESPONSE | jq -r .task.status)
+              echo "Current status of sonarQube analysis: $STATUS"
+
+              if [ "$STATUS" == "SUCCESS" ]; then
+                ANALYSIS_ID=$(echo $STATUS_RESPONSE | jq -r .task.analysisId)
+                break
+              elif [ "$STATUS" == "FAILED" ]; then
+                echo "SonarQube analysis failed!"
+                exit 1
+              fi
+              sleep 5
+            done
+
+              QG_STATUS_RESPONSE=$(curl -s -u ${SONAR_TOKEN}: "https://sonar.rishvi.app/api/qualitygates/project_status?analysisId=${ANALYSIS_ID}")
+              QG_STATUS=$(echo $QG_STATUS_RESPONSE | jq -r .projectStatus.status)
+
+              echo "Quality Gate status: $QG_STATUS"
+
+              if [ "$QG_STATUS" != "OK" ]; then
+                echo "Quality Gate failed!"
+                exit 1
+              else
+                echo "Quality Gate passed!"
+              fi
+
+      - run:
+          name: Restore & Build
+          command: |
+            cd ./Rishvi
+            dotnet nuget add source "https://nuget.pkg.github.com/vkrishvi/index.json" --name github --username vkrishvi --password $GITHUB_TOKEN --store-password-in-clear-text
+            dotnet restore
+            dotnet build -c Release /p:EnvironmentName=Development /p:Configuration=Release /p:LangVersion=latest
+
+          environment:
+            PASSWORD: $GITHUB_TOKEN
+
+      - add_ssh_keys:
+          fingerprints:
+            - "1a:db:c7:fd:05:51:2f:97:f6:7a:3c:83:b9:67:e8:8a"
+
+      - run:
+          name: copy contents
+          command: |
+               cd ./Rishvi/bin/Release/net8.0/
+               sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no root@88.208.215.191 "rm -rf /var/apps/messinahembry-dev/*"
+               sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no -r ./*  root@88.208.215.191:/var/apps/messinahembry-dev/
+               sshpass -p "$PASSWORD" ssh -o StrictHostKeyChecking=no root@88.208.215.191 "cp -f /var/apps/appsettings_files/stage/appsettings.json /var/apps/messinahembry-dev/"
+
+          environment:
+            PASSWORD: $PASSWORD
+
+      - run:
+          name: server_restart
+          command: |
+                 ssh root@88.208.215.191 "sudo systemctl restart messinahembry-dev-app.service"
+# Orchestrate our job run sequence
+workflows:
+  build:
+    jobs:
+      
+      - backendbuildprod:
+          filters:
+            branches:
+              only:
+                - main
+        
+      - backendbuildstaging:
+          filters:
+            branches:
+              only:
+                - staging
+                
+      - backendbuilddev:
+          filters:
+            branches:
+              only:
+                - development

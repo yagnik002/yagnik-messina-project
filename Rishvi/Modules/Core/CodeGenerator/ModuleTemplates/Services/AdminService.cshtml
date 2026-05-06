@@ -1,0 +1,203 @@
+﻿using AutoMapper;
+using AutoMapper.QueryableExtensions;
+using Microsoft.EntityFrameworkCore;
+using Rishvi.Modules.Core;
+using Rishvi.Modules.Core.Content;
+using Rishvi.Modules.Core.Data;
+using Rishvi.Modules.Core.DTOs;
+using Rishvi.Modules.Core.Extensions;
+using Rishvi.Modules.Core.Validators;
+using Rishvi.Modules.@(Model.Module).CacheManagers;
+using Rishvi.Modules.@(Model.Module).Filters;
+using Rishvi.Modules.@(Model.Module).ListOrders;
+using Rishvi.Modules.@(Model.Module).Models;
+using Rishvi.Modules.@(Model.Module).Models.DTOs;
+using Rishvi.Modules.@(Model.Module).Validators;
+using System.Linq;
+using Z.EntityFramework.Plus;
+
+namespace Rishvi.Modules.@(Model.Module).Services
+{
+	public interface I@(Model.Model)Service
+	{
+		Task<Result> ListAsync(@(Model.Model)FilterDto dto);
+		//Task<Result> InActiveAsync(IdsDto dto);
+		//Task<Result> ActiveAsync(IdsDto dto);
+		Task<Result> DeleteAsync(IdsDto dto);
+
+		Task<Result> CreateAsync(@(Model.Model)CreateDto dto);
+		Task<Result> ByIdAsync(Guid id);
+		Task<Result> EditAsync(@(Model.Model)EditDto dto);
+	}
+
+	public class @(Model.Model)Service : I@(Model.Model)Service
+	{
+		private readonly IRepository<@(Model.Model)> _@(Model.CamelCaseModel)Repository;
+		private readonly IUnitOfWork _unitOfWork;
+		private readonly IMapper _mapper;
+		private readonly @(Model.Model)CreateValidator _@(Model.CamelCaseModel)CreateValidator;
+        private readonly @(Model.Model)EditValidator _@(Model.CamelCaseModel)EditValidator;
+        private readonly @(Model.Model)ActiveValidator _@(Model.CamelCaseModel)ActiveValidator;
+        private readonly @(Model.Model)InActiveValidator _@(Model.CamelCaseModel)InActiveValidator;
+        private readonly @(Model.Model)DeleteValidator _@(Model.CamelCaseModel)DeleteValidator;
+
+		public @(Model.Model)Service(
+			IRepository<@(Model.Model)> @(Model.CamelCaseModel)Repository,
+			IUnitOfWork unitOfWork,
+			IMapper mapper,
+			@(Model.Model)CreateValidator @(Model.CamelCaseModel)CreateValidator,
+			@(Model.Model)EditValidator @(Model.CamelCaseModel)EditValidator,
+			@(Model.Model)ActiveValidator @(Model.CamelCaseModel)ActiveValidator,
+			@(Model.Model)InActiveValidator @(Model.CamelCaseModel)InActiveValidator,
+			@(Model.Model)DeleteValidator @(Model.CamelCaseModel)DeleteValidator)
+		{
+			_@(Model.CamelCaseModel)Repository = @(Model.CamelCaseModel)Repository;
+			_unitOfWork = unitOfWork;
+			_mapper = mapper;
+			_@(Model.CamelCaseModel)CreateValidator = @(Model.CamelCaseModel)CreateValidator;
+            _@(Model.CamelCaseModel)EditValidator = @(Model.CamelCaseModel)EditValidator;
+            _@(Model.CamelCaseModel)ActiveValidator = @(Model.CamelCaseModel)ActiveValidator;
+            _@(Model.CamelCaseModel)InActiveValidator = @(Model.CamelCaseModel)InActiveValidator;
+            _@(Model.CamelCaseModel)DeleteValidator = @(Model.CamelCaseModel)DeleteValidator;
+		}
+
+		public async Task<Result> ListAsync(@(Model.Model)FilterDto dto)
+		{
+		    var filter = dto ?? new @(Model.Model)FilterDto();
+
+            var query = _@(Model.CamelCaseModel)Repository.AsNoTracking();
+
+            query = new @(Model.Model)Filter(query, filter).FilteredQuery();
+            query = new @(Model.Model)ListOrder(query, filter).OrderByQuery();
+
+            var result = await new Result().SetPagingAsync(filter, query.Count());
+
+            result.Data = query.ToPaged(result.Paging.Page, result.Paging.Size).ToList();
+            return await Task.FromResult(result);
+		}
+
+		//public async Task<Result> InActiveAsync(IdsDto dto)
+		//{
+			//var result = await @(Model.CamelCaseModel)InActiveValidator.ValidateResultAsync(dto?.Ids);
+			//if (!result.Success) return result;
+
+			//var query = _@(Model.CamelCaseModel)Repository.AsNoTracking()
+              //.Where(q => dto.Ids.Contains(q.Id));
+
+            //foreach (var entity in query)
+            //{
+                //entity.IsActive = false;
+                //await _@(Model.CamelCaseModel)Repository.UpdateAsync(entity);
+            //}
+
+            //await _unitOfWork.CommitAsync();
+			//ClearCache();
+
+			//return result;
+		//}
+
+		//public async Task<Result> ActiveAsync(IdsDto dto)
+		//{
+			//var result = await @(Model.CamelCaseModel)ActiveValidator.ValidateResultAsync(dto?.Ids);
+			//if (!result.Success) return result;
+
+			//var query = _@(Model.CamelCaseModel)Repository.AsNoTracking()
+              //.Where(q => dto.Ids.Contains(q.Id));
+
+            //foreach (var entity in query)
+            //{
+                //entity.IsActive = true;
+                //await _@(Model.CamelCaseModel)Repository.UpdateAsync(entity);
+            //}
+
+            //await _unitOfWork.CommitAsync();
+			//ClearCache();
+
+			//return result;
+		//}
+
+		public async Task<Result> DeleteAsync(IdsDto dto)
+		{
+			if (dto == null || dto.Ids.Count == 0)
+            {
+                return await new Result().SetErrorAsync(Messages.SelectAtLeastOneItemFromList);
+            }
+
+			var result = await _@(Model.CamelCaseModel)DeleteValidator.ValidateResultAsync(dto?.Ids);
+			if (!result.Success) return result;
+
+			 foreach (var id in dto.Ids)
+            {
+                await _@(Model.CamelCaseModel)Repository.DeleteAsync(id);
+            }
+
+            await _unitOfWork.CommitAsync();
+                        
+			ClearCache();
+
+			return await new Result().SetSuccessAsync(Messages.RecordDelete, dto.Ids.Count);
+		}
+
+		public async Task<Result> CreateAsync(@(Model.Model)CreateDto dto)
+		{
+			var result = await _@(Model.CamelCaseModel)CreateValidator.ValidateResultAsync(dto);
+			if (!result.Success) return result;
+
+			var entity = _mapper.Map<@(Model.Model)>(dto);
+            await _@(Model.CamelCaseModel)Repository.AddAsync(entity);
+
+            await _unitOfWork.CommitAsync();
+           
+            await result.SetIdAsync(entity.Id);
+            await result.SetSuccessAsync(Messages.RecordSaved);
+            
+			ClearCache();
+
+			return result;
+		}
+
+		public async Task<Result> ByIdAsync(Guid id)
+		{
+			var entity = new @(Model.Model)();
+            var @(Model.CamelCaseModel)EditDto = new @(Model.Model)EditDto();
+
+            if (id == Guid.Empty)
+            {
+                return await new Result().SetDataAsync(@(Model.CamelCaseModel)EditDto);
+            }
+
+            entity = await _@(Model.CamelCaseModel)Repository.AsNoTracking().FirstOrDefaultAsync(s => s.Id == id);
+
+            @(Model.CamelCaseModel)EditDto = _mapper.Map<@(Model.Model)EditDto>(entity);
+            
+			return await new Result().SetDataAsync(@(Model.CamelCaseModel)EditDto);
+		}
+
+		public async Task<Result> EditAsync(@(Model.Model)EditDto dto)
+		{
+			dto ??= new @(Model.Model)EditDto();
+
+            var result = await _@(Model.CamelCaseModel)EditValidator.ValidateResultAsync(dto);
+            if (!result.Success)
+            {
+                return result;
+            }
+
+            var entity = await _@(Model.CamelCaseModel)Repository.AsNoTracking().FirstAsync(s => s.Id == dto.Id);
+
+            _mapper.Map(dto, entity);
+            await _@(Model.CamelCaseModel)Repository.UpdateAsync(entity);
+            
+            await _unitOfWork.CommitAsync();
+            
+            await result.SetIdAsync(entity.Id);
+            await result.SetSuccessAsync(Messages.RecordSaved);
+            return result;
+		}
+
+		private static void ClearCache()
+		{
+			@(Model.Model)CacheManager.ClearCache();
+		}
+	}
+}

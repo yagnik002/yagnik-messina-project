@@ -1,0 +1,15 @@
+﻿using Rishvi.Modules.Core.Filters;
+
+namespace Rishvi.Modules.@(Model.Module).Models.DTOs
+{
+	public class @(Model.Model)FilterDto : BaseFilterDto
+	{
+		public @(Model.Model)FilterDto()
+		{
+			SortColumn = "CreatedAt";
+			SortType = "DESC";
+		}
+		
+		// Filter Properties
+	}
+}

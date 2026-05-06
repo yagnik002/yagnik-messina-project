@@ -1,0 +1,70 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Rishvi.Modules.Core.Api;
+using Rishvi.Modules.Core.DTOs;
+using Rishvi.Modules.@(Model.Module).Data.Permissions;
+using Rishvi.Modules.@(Model.Module).Models.DTOs;
+using Rishvi.Modules.@(Model.Module).Services;
+
+namespace Rishvi.Modules.@(Model.Module).Api
+{
+	[Route("api/@(Model.PluralizeKebaberizeModel)")]
+	public class @(Model.Module)Controller : BaseController
+	{
+		private readonly I@(Model.Model)Service _@(Model.CamelCaseModel)Service;
+
+		public @(Model.Module)Controller(
+			I@(Model.Model)Service @(Model.CamelCaseModel)Service)
+		{
+			_@(Model.CamelCaseModel)Service = @(Model.CamelCaseModel)Service;
+		}
+
+		[HttpGet("")]
+		[AuthorizeApiAdminUser(permissions: new[] { @(Model.Model)Permission.List })]
+		public async Task<IActionResult> Get([FromQuery] @(Model.Model)FilterDto dto)
+		{
+			return Result(await _@(Model.CamelCaseModel)Service.ListAsync(dto));
+		}
+
+		[HttpPost, Route("")]
+		[AuthorizeApiAdminUser(permissions: new[] { @(Model.Model)Permission.Create })]
+		public async Task<IActionResult> Post([FromBody] @(Model.Model)CreateDto dto)
+		{
+			return Result(await _@(Model.CamelCaseModel)Service.CreateAsync(dto));
+		}
+
+		[HttpGet("{id:Guid}")]
+		[AuthorizeApiAdminUser(permissions: new[] { @(Model.Model)Permission.Edit })]
+		public async Task<IActionResult> Get(Guid id)
+		{
+			return Result(await _@(Model.CamelCaseModel)Service.ByIdAsync(id));
+		}
+
+		[HttpPut("")]
+		[AuthorizeApiAdminUser(permissions: new[] { @(Model.Model)Permission.Edit })]
+		public async Task<IActionResult> Put([FromBody] @(Model.Model)EditDto dto)
+		{
+			return Result(await _@(Model.CamelCaseModel)Service.EditAsync(dto));
+		}
+
+		//[HttpPost, Route("active")]
+		//[AuthorizeApiAdminUser(permissions: new[] { @(Model.Model)Permission.Edit })]
+		//public async Task<IActionResult> Active([FromBody] IdsDto dto)
+		//{
+			//return Result(await _@(Model.CamelCaseModel)Service.ActiveAsync(dto));
+		//}
+
+		//[HttpPost, Route("inactive")]
+		//[AuthorizeApiAdminUser(permissions: new[] { @(Model.Model)Permission.Edit })]
+		//public async Task<IActionResult> InActive([FromBody] IdsDto dto)
+		//{
+			//return Result(await _@(Model.CamelCaseModel)Service.InActiveAsync(dto));
+		//}
+
+		[HttpPost, Route("delete")]
+		[AuthorizeApiAdminUser(permissions: new[] { @(Model.Model)Permission.Delete })]
+		public async Task<IActionResult> Delete([FromBody] IdsDto dto)
+		{
+			return Result(await _@(Model.CamelCaseModel)Service.DeleteAsync(dto));
+		}
+	}
+}

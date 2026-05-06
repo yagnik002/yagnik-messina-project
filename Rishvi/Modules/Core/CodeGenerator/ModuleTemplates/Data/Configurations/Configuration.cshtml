@@ -1,0 +1,18 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Rishvi.Modules.@(Model.Module).Models;
+
+namespace Rishvi.Modules.@(Model.Module).Data.Configurations
+{
+	public class @(Model.Model)Configuration : Core.Data.IEntityTypeConfiguration<@(Model.Model)>
+	{
+		public void Map(EntityTypeBuilder<@(Model.Model)> builder)
+		{
+			builder.Property(x => x.Id).HasDefaultValueSql("NEWID()");
+
+			//builder.Property(t => t.Name)
+			//.IsRequired()
+			//.HasMaxLength(50);
+		}
+	}
+}

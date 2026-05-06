@@ -1,0 +1,32 @@
+﻿using Rishvi.Modules.Core.Filters;
+using Rishvi.Modules.@(Model.Module).Models;
+using Rishvi.Modules.@(Model.Module).Models.DTOs;
+using System.Linq;
+
+namespace Rishvi.Modules.@(Model.Module).Filters
+{
+	public class @(Model.Model)Filter : BaseFilter<@(Model.Model), @(Model.Model)FilterDto>
+	{
+		public @(Model.Model)Filter(IQueryable<@(Model.Model)> query, @(Model.Model)FilterDto dto) : base(query, dto) { }
+
+		//internal void Name()
+		//{
+			//Query = Query.Where(w => w.Name.Contains(Dto.Name));
+		//}
+
+		//internal void IsActive()
+		//{
+			//Query = Query.Where(w => w.IsActive == Dto.IsActive);
+		//}
+
+		//internal void FromCreatedAt()
+		//{
+			//Query = Query.Where(w => w.CreatedAt >= Dto.FromCreatedAt);
+		//}
+
+		//internal void ToCreatedAt()
+		//{
+			//Query = Query.Where(w => w.CreatedAt <= Dto.ToCreatedAt);
+		//}
+	}
+}

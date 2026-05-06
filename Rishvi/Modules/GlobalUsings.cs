@@ -1,0 +1,17 @@
+global using Z.EntityFramework.Plus;
+global using Microsoft.AspNetCore.Mvc;
+global using Rishvi.Modules.Core.Api;
+global using Rishvi.Modules.Core.DTOs;
+global using Microsoft.EntityFrameworkCore;
+global using Microsoft.EntityFrameworkCore.Metadata.Builders;
+global using Rishvi.Modules.Core.Data;
+global using Rishvi.Modules.Core.Data.Seed;
+global using Rishvi.Modules.Core.Filters;
+global using Rishvi.Modules.Core.ListOrders;
+global using AutoMapper;
+global using Rishvi.Modules.AdminUsers.Models;
+global using Rishvi.Modules.Core.Extensions;
+global using Rishvi.Modules.Core.Validators;
+global using Rishvi.Modules.Core;
+global using Rishvi.Modules.Core.Content;
+global using FluentValidation;

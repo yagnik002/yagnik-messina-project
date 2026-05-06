@@ -1,0 +1,29 @@
+﻿using Rishvi.Modules.Core.Filters;
+using Rishvi.Modules.Core.ListOrders;
+using Rishvi.Modules.@(Model.Module).Models;
+using System.Linq;
+
+namespace Rishvi.Modules.@(Model.Module).ListOrders
+{
+	public class @(Model.Model)ListOrder : BaseListOrder<@(Model.Model)>
+	{
+		public @(Model.Model)ListOrder(IQueryable<@(Model.Model)> query, BaseFilterDto dto) : base(query, dto)
+		{
+		}
+
+		//internal void Name()
+		//{
+			//Query = OrderBy(t => t.Name);
+		//}
+
+		//internal void IsActive()
+		//{
+			//Query = OrderBy(t => t.IsActive);
+		//}
+
+		//internal void CreatedAt()
+		//{
+			//Query = OrderBy(t => t.CreatedAt);
+		//}
+	}
+}

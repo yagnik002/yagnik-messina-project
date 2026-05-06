@@ -1,0 +1,99 @@
+{
+  "ConnectionStrings": {
+    "Connection": "Server=127.0.0.1;Database=MessinaHembry;uid=[UserName];pwd=[Password];Trusted_Connection=True;Integrated Security=false;",
+    "EbayDataConnection": "Server=77.68.96.77;Database=ebay;uid=sa;pwd=Rishvi12345@#;Trusted_Connection=True;Integrated Security=false;"
+  },
+  "JwtSetting": {
+    "SecretKey": "YOUR_JWT_SECRET_KEY_HERE",
+    "TokenLifeTime": "10:00:00",
+    "Issuer": "rishvi.co.uk"
+  },
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "LinnworkAppCredential": {
+    "ApplicationId": "6feb5f1e-eded-49d4-bdf5-379ec574cafa",
+    "ApplicationSecret": "a22f5286-e8e7-4906-81db-a34f6521d687",
+    "Token": "06e314b1-55c2-b1f5-e50a-06f13aa7b1e7"
+  },
+  "AIstetic": {
+    "Url": "https://api.aistetic.com",
+    "ApiKey": "bE5YxDdqRV78bvfU30xkuSnlPVCoAUltURqq8Dm8piKiBSE=",
+    "Domain": "https://messinahembry.com/"
+  },
+  "HangFire": {
+    "IsHangfireDashboardReadOnly": true,
+    "EveryMinuteCrontab": "* * * * *" // Every even minute
+  },
+  "MailSetting": {
+    "Enabled": true,
+    "FromName": "Messina Hembry",
+    "FromEmail": "info@rishvi.com",
+    "Host": "smtp-relay.sendinblue.com",
+    "Port": 587,
+    "EnableSsl": true,
+    "IsAuthentication": true,
+    "Username": "info@rishvi.co.uk",
+    "Password": "Kg5XMOJvLP4VQkpZ"
+  },
+  "FtpSetting": {
+    "FtpUser": "seruftp",
+    "FtpPassword": "4wJjGDR0mA2LddDL0tih",
+    "FtpServer": "ftp://185.132.39.17/",
+    "FtpSsl": false,
+    "FtpPort": 21
+  },
+  "AWS": {
+    "AwsBucketName": "media-messina",
+    "AwsAccessKey": "YOUR_AWS_ACCESS_KEY_HERE",
+    "AwsSecretKey": "YOUR_AWS_SECRET_KEY_HERE",
+    "AWSS3BuckerURL": "https://media-messina.s3.eu-west-2.amazonaws.com",
+    "CloudfrontImageUrl": "https://d277j9zyfmlsgc.cloudfront.net",
+    "AwsSQSUrl": "https://sqs.eu-west-2.amazonaws.com/711027389361/messina-test",
+    "ImaginaryGenerationSQSUrl": "https://sqs.eu-west-2.amazonaws.com/711027389361/messina-pricing"
+  },
+  "RemoveBackground": {
+    "EndPointBaseAddress1": "http://13.42.246.132:6000",
+    "EndPointBaseAddress2": "http://13.42.246.132:6000",
+    "ImageryAdditionEndPointBaseAddress": "http://13.42.246.132:6000",
+    "EndPoint": "/api/image/upload-url-v2",
+    "ResizeEndpoint": "/api/image/resize",
+    "CropEndpoint": "/api/image/crop",
+    "ImageryAdditionEndpoint": "/api/image/cut",
+    "Width": 1500,
+    "Height": 1900,
+    "Extension": "jpeg",
+    "Maxsize": 500
+  },
+  "EbayScrapeAPIUrl": "https://pricing-matrix.messinahembry.com",
+  "Serilog": {
+    "MinimumLevel": {
+      "Default": "Information",
+      "Override": {
+        "Microsoft": "Warning",
+        "System": "Warning"
+      }
+    },
+    "Properties": {
+      "ApplicationName": "Messina"
+    }
+  },
+  "ElasticsearchSettings": {
+    "Uri": "http://77.68.17.136:9200",
+    "ApplicationName": "Messina"
+  },
+  "EbayApi": {
+    "TokenUrl": "https://api.ebay.com/identity/v1/oauth2/token",
+    "ApiUrl": "https://api.ebay.com/ws/api.dll",
+    "ClientId": "[Your eBay Client ID]",
+    "ClientSecret": "[Your eBay Client Secret]"
+  },
+  "Shopify": {
+    "Domain": "rishvilinnworks.myshopify.com",
+    "AdminToken": "YOUR_SHOPIFY_ADMIN_TOKEN_HERE"
+  },
+  "AllowedHosts": "*"
+}

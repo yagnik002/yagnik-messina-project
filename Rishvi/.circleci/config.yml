@@ -1,0 +1,105 @@
+version: 2.1
+
+# Define the jobs we want to run for this project
+jobs:
+
+#backend staging
+  backendbuildstaging:
+    docker:
+      - image: cimg/base:2023.04
+    working_directory: ~/repo
+    steps:
+      - checkout
+      #- run:
+          #name: Install dependencies
+          #command: dotnet restore
+          
+      - run:
+          name : Install dependencies
+          command: | 
+                   cd Rishvi
+                   sudo apt update -y
+                   sudo apt install -y openssh-client rsync lftp dotnet-sdk-6.0 sshpass sed
+                   sed -i 's/connection-string/${BucketName_Staging}/g' appsettings.json
+                   sed -i 's/Bucket-name/${BucketName_Staging}/g' appsettings.json
+                   dotnet restore
+                   dotnet build -c Release /p:EnvironmentName=Staging /p:Configuration=Release
+                    
+      - add_ssh_keys:
+          fingerprints:
+            - "1a:db:c7:fd:05:51:2f:97:f6:7a:3c:83:b9:67:e8:8a"  
+
+      - run:
+          name: copy contents
+          command: |
+               cd ./Rishvi/bin/Release/net6.0/
+               sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no -r ./*  root@185.132.39.17:/var/apps/messinahembry-staging/
+          environment:
+            PASSWORD: $PASSWORD
+
+      - run:
+          name: server_restart
+          command: |
+                 ssh root@185.132.39.17 "sudo systemctl restart messinahembry-staging-app.service"
+           
+
+#backend prod
+  backendbuildprod:
+    docker:
+      - image: cimg/base:2023.04
+    working_directory: ~/repo
+    steps:
+      - checkout
+      #- run:
+          #name: Install dependencies
+          #command: dotnet restore
+          
+      - run:
+          name : Install dependencies
+          command: | 
+                   cd Rishvi
+                   sudo apt update -y
+                   sudo apt install -y openssh-client rsync lftp dotnet-sdk-6.0 sshpass sed
+                   sed -i 's/connection-string/${Connection_String_Prod}/g' appsettings.json
+                   sed -i 's/Bucket-name/${BucketName_Prod}/g' appsettings.json
+                   dotnet restore
+                   dotnet build -c Release /p:EnvironmentName=Production /p:Configuration=Release
+                    
+      - add_ssh_keys:
+          fingerprints:
+            - "1a:db:c7:fd:05:51:2f:97:f6:7a:3c:83:b9:67:e8:8a"
+
+      - run:
+          name: copy contents
+          command: |
+               cd ./Rishvi/bin/Release/net6.0/
+               sshpass -p "$PASSWORD" scp -o StrictHostKeyChecking=no -r ./* root@185.132.39.17:/var/apps/messinahembry/
+          environment:
+            PASSWORD: $PASSWORD
+             
+      - run:
+          name: server_restart
+          command: |
+                 ssh root@185.132.39.17 "sudo systemctl restart messinahembry-app.service"
+                
+          
+# Orchestrate our job run sequence
+workflows:
+  build:
+    jobs:
+      
+      - backendbuildprod:
+          filters:
+            branches:
+              only:
+                - main
+        
+    
+      - backendbuildstaging:
+          filters:
+            branches:
+              only:
+                - staging
+
+
+

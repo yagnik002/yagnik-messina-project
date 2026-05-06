@@ -1,0 +1,467 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="AdminTryOwnAccountDelete" xml:space="preserve">
+    <value>You can't delete your own account.</value>
+  </data>
+  <data name="AdminTryOwnAccountInactive" xml:space="preserve">
+    <value>You can't inactive your own account.</value>
+  </data>
+  <data name="BothPasswordMatch" xml:space="preserve">
+    <value>'Password' should match to 'Confirm Password'.</value>
+  </data>
+  <data name="InvalidForgotPasswordToken" xml:space="preserve">
+    <value>Invalid forgot password token or token already expired.</value>
+  </data>
+  <data name="InvalidLogin" xml:space="preserve">
+    <value>You did not sign in correctly or your account is temporarily disabled.</value>
+  </data>
+  <data name="InvalidSiteSelected" xml:space="preserve">
+    <value>Invalid site selected.</value>
+  </data>
+  <data name="LanguageRecordDelete" xml:space="preserve">
+    <value>Language record has been deleted.</value>
+  </data>
+  <data name="OtherRecordsAssociatedWithCurrentRecord" xml:space="preserve">
+    <value>You can't delete any record(s) which are assigned to any other record(s).</value>
+  </data>
+  <data name="PasswordUpdated" xml:space="preserve">
+    <value>Your password has been successfully updated.</value>
+  </data>
+  <data name="ProfileUpdated" xml:space="preserve">
+    <value>Your profile has been successfully updated.</value>
+  </data>
+  <data name="RecordActivate" xml:space="preserve">
+    <value>Total {0} record(s) has been activated.</value>
+  </data>
+  <data name="RecordDelete" xml:space="preserve">
+    <value>Total {0} record(s) has been deleted.</value>
+  </data>
+  <data name="RecordInactivate" xml:space="preserve">
+    <value>Total {0} record(s) has been deactivated.</value>
+  </data>
+  <data name="RecordNotFound" xml:space="preserve">
+    <value>Record not found. Please try again.</value>
+  </data>
+  <data name="RecordSaved" xml:space="preserve">
+    <value>Record has been successfully saved.</value>
+  </data>
+  <data name="SelectAtLeastOneItemFromList" xml:space="preserve">
+    <value>Select at least one item from list.</value>
+  </data>
+  <data name="SuccessResetPassword" xml:space="preserve">
+    <value>Your password has been updated successfully. Please login with your new password.</value>
+  </data>
+  <data name="UniqueRecord" xml:space="preserve">
+    <value>{PropertyName} already used with other records.</value>
+  </data>
+  <data name="CancelNtepApplication" xml:space="preserve">
+    <value>{0} application canceled successfully.</value>
+  </data>
+  <data name="RecordArchive" xml:space="preserve">
+    <value>Total {0} record(s) has been archived.</value>
+  </data>
+  <data name="SelectAtLeastOneUserFromList" xml:space="preserve">
+    <value>Select at least one item from User list.</value>
+  </data>
+  <data name="UserInUse" xml:space="preserve">
+    <value>This record is in-use so you can inactive this user to don't allow to access our system</value>
+  </data>
+  <data name="InvalidSizeForCreateOrEditDescriptionLabel" xml:space="preserve">
+    <value>Invalid value provided for the size.</value>
+  </data>
+  <data name="RecurringJobDoesNotSupportManualInvoke" xml:space="preserve">
+    <value>This recurring job does not support manual invoke.</value>
+  </data>
+  <data name="RecurringJobIsNotActive" xml:space="preserve">
+    <value>This recurring job is not active.</value>
+  </data>
+  <data name="RecurringJobInvokedSuccess" xml:space="preserve">
+    <value>Recurring job invoked successfully.</value>
+  </data>
+  <data name="Common.Delete.IdNotProvided" xml:space="preserve">
+    <value>Please provide id to delete item.</value>
+  </data>
+  <data name="Common.Delete.Success" xml:space="preserve">
+    <value>Total {0} record(s) has been deleted.</value>
+  </data>
+  <data name="Common.IdRequired" xml:space="preserve">
+    <value>Provided Id can not be null or empty. or You must provide id</value>
+  </data>
+  <data name="Common.Delete.Ids.Null" xml:space="preserve">
+    <value>IDs list cannot be null.</value>
+  </data>
+  <data name="Common.Delete.Ids.Empty" xml:space="preserve">
+    <value>At least one ID must be provided.</value>
+  </data>
+  
+  
+  
+  
+   <!-- Reason  -->
+  <data name="Reasons.Create.Success" xml:space="preserve">
+    <value>Reason created successfully.</value>
+  </data>
+  <data name="Reasons.Edit.Success" xml:space="preserve">
+    <value>Reason edited successfully.</value>
+  </data>
+  <data name="Reasons.Get.NotFound" xml:space="preserve">
+    <value>Reason with provided id not found.</value>
+  </data>
+  
+  <!-- Notes -->
+  <data name="Notes.Create.Success" xml:space="preserve">
+    <value>Note created successfully.</value>
+  </data>
+  <data name="Notes.Edit.Success" xml:space="preserve">
+    <value>Note edited successfully.</value>
+  </data>
+  <data name="Notes.Get.NotFound" xml:space="preserve">
+    <value>Note with provided id not found.</value>
+  </data>
+  
+  <!-- Size -->
+  <data name="Sizes.Create.Success" xml:space="preserve">
+    <value>Size created successfully.</value>
+  </data>
+  <data name="Sizes.Edit.Success" xml:space="preserve">
+    <value>Size edited successfully.</value>
+  </data>
+  <data name="Sizes.Get.NotFound" xml:space="preserve">
+    <value>Size with provided id not found.</value>
+  </data>
+  <data name="Sizes.Import.Success" xml:space="preserve">
+    <value>Size Data has been imported successfully.</value>
+  </data>
+  <data name="Sizes.EditDelete.Success" xml:space="preserve">
+    <value>Size Record assigned successfully.</value>
+  </data>
+  <data name="Sizes.EditDelete.Error" xml:space="preserve">
+    <value>Size Record failed to assign.</value>
+  </data>
+  <data name="Sizes.Delete.Failed" xml:space="preserve">
+    <value>No records were deleted. {0} record(s) are in use on other screens and cannot be deleted.</value>
+  </data>
+
+  <!-- DescriptionLabel -->
+  <data name="DescriptionLabels.Create.Success" xml:space="preserve">
+    <value>Description Label created successfully.</value>
+  </data>
+  <data name="DescriptionLabels.Edit.Success" xml:space="preserve">
+    <value>Description Label edited successfully.</value>
+  </data>
+  <data name="DescriptionLabels.Get.NotFound" xml:space="preserve">
+    <value>Description Label with provided id not found.</value>
+  </data>
+  <data name="DescriptionLabels.Size.Invalid" xml:space="preserve">
+    <value>Invalid size selected.</value>
+  </data>
+  <data name="DescriptionLabels.Import.Success" xml:space="preserve">
+    <value>Description Label Data has been imported successfully.</value>
+  </data>
+
+
+
+
+  
+  <!-- Tag -->
+  <data name="Tags.Create.Success" xml:space="preserve">
+    <value>Tag created successfully.</value>
+  </data>
+  <data name="Tags.Edit.Success" xml:space="preserve">
+    <value>Tag edited successfully.</value>
+  </data>
+  <data name="Tags.Get.NotFound" xml:space="preserve">
+    <value>Tag with provided id not found.</value>
+  </data>
+  
+  <!-- FeaturesType -->
+  <data name="FeaturesType.Create.Success" xml:space="preserve">
+    <value>FeaturesType created successfully.</value>
+  </data>
+  <data name="FeaturesType.Edit.Success" xml:space="preserve">
+    <value>FeaturesType edited successfully.</value>
+  </data>
+  <data name="FeaturesType.Get.NotFound" xml:space="preserve">
+    <value>FeaturesType with provided id not found.</value>
+  </data>
+  <data name="FeaturesType.EditDelete.Success" xml:space="preserve">
+    <value>FeaturesType Record assigned successfully.</value>
+  </data>
+  <data name="FeaturesType.EditDelete.Error" xml:space="preserve">
+    <value>FeaturesType Record failed to assign.</value>
+  </data>
+  <data name="FeaturesType.Delete.Failed" xml:space="preserve">
+    <value>No records were deleted. {0} record(s) are in use on other screens and cannot be deleted.</value>
+  </data>
+  
+  <!-- ConditionComments -->
+  <data name="ConditionComments.Create.Success" xml:space="preserve">
+    <value>Condition Comment created successfully.</value>
+  </data>
+  <data name="ConditionComments.Edit.Success" xml:space="preserve">
+    <value>Condition Comment edited successfully.</value>
+  </data>
+  <data name="ConditionComments.Get.NotFound" xml:space="preserve">
+    <value>Condition Comment with provided id not found.</value>
+  </data>
+  <data name="ConditionComments.Import.Success" xml:space="preserve">
+    <value>Condition Comment Data has been imported successfully.</value>
+  </data>
+  
+  <!-- Device -->
+  <data name="Devices.Create.Success" xml:space="preserve">
+    <value>Device created successfully.</value>
+  </data>
+  <data name="Devices.Get.NotFound" xml:space="preserve">
+    <value>Device with provided id not found.</value>
+  </data>
+  
+  <!-- FabricsFitsType -->
+  <data name="FabricsFitsType.Create.Success" xml:space="preserve">
+    <value>FabricsFitsType created successfully.</value>
+  </data>
+  <data name="FabricsFitsType.Edit.Success" xml:space="preserve">
+    <value>FabricsFitsType edited successfully.</value>
+  </data>
+  <data name="FabricsFitsType.Get.NotFound" xml:space="preserve">
+    <value>FabricsFitsType with provided id not found.</value>
+  </data>
+  <data name="FabricsFitsType.EditDelete.Success" xml:space="preserve">
+    <value>FabricsFitsType Record assigned successfully.</value>
+  </data>
+  <data name="FabricsFitsType.EditDelete.Error" xml:space="preserve">
+    <value>FabricsFitsType Record failed to assign.</value>
+  </data>
+  <data name="FabricsFitsType.Delete.Failed" xml:space="preserve">
+    <value>No records were deleted. {0} record(s) are in use on other screens and cannot be deleted.</value>
+  </data>
+  
+  <!-- ItemType -->
+  <data name="ItemType.Create.Success" xml:space="preserve">
+    <value>ItemType created successfully.</value>
+  </data>
+  <data name="ItemType.Edit.Success" xml:space="preserve">
+    <value>ItemType edited successfully.</value>
+  </data>
+  <data name="ItemType.Get.NotFound" xml:space="preserve">
+    <value>ItemType with provided id not found.</value>
+  </data>
+  <data name="ItemType.EditDelete.Success" xml:space="preserve">
+    <value>ItemType Record assigned successfully.</value>
+  </data>
+  <data name="ItemType.EditDelete.Error" xml:space="preserve">
+    <value>ItemType Record failed to assign.</value>
+  </data>
+  <data name="ItemType.Delete.Failed" xml:space="preserve">
+    <value>No records were deleted. {0} record(s) are in use on other screens and cannot be deleted.</value>
+  </data>
+  
+  <!-- ReleaseNotes -->
+  <data name="ReleaseNotes.Create.Success" xml:space="preserve">
+    <value>ReleaseNotes created successfully.</value>
+  </data>
+  <data name="ReleaseNotes.Edit.Success" xml:space="preserve">
+    <value>ReleaseNotes edited successfully.</value>
+  </data>
+  <data name="ReleaseNotes.Get.NotFound" xml:space="preserve">
+    <value>ReleaseNotes with provided id not found.</value>
+  </data>
+  
+  <!-- StudioDevices -->
+  <data name="StudioDevices.Create.Success" xml:space="preserve">
+    <value>StudioDevice created successfully.</value>
+  </data>
+  <data name="StudioDevices.Edit.Success" xml:space="preserve">
+    <value>StudioDevice edited successfully.</value>
+  </data>
+  <data name="StudioDevices.Get.NotFound" xml:space="preserve">
+    <value>StudioDevice with provided id not found.</value>
+  </data>
+  <data name="ImageProcessingSettings.Create.Success" xml:space="preserve">
+    <value>Image Processing Setting created successfully.</value>
+  </data>
+  <data name="ImageProcessingSettings.Edit.Success" xml:space="preserve">
+    <value>Image Processing Setting edited successfully.</value>
+  </data>
+  <data name="ImageProcessingSettings.Get.NotFound" xml:space="preserve">
+    <value>Image Processing Setting with provided id not found.</value>
+  </data>
+  <data name="ImageProcessingSettings.Category.NotFound" xml:space="preserve">
+    <value>Image Processing Setting Category with provided id not found.</value>
+  </data>
+  <data name="ImageProcessingSettings.Model.NotFound" xml:space="preserve">
+    <value>Image Processing Setting Model not found.</value>
+  </data>
+  
+  <!-- ImageEnhancement -->
+  <data name="ImageEnhancement.Start.Success" xml:space="preserve">
+    <value>Image enhancement process started successfully.</value>
+</data>
+
+  <data name="ImageEnhancement.Start.SkippedLowProgress" xml:space="preserve">
+    <value>Progress for this folder is below 97%. Image enhancement skipped.</value>
+</data>
+    
+
+  <data name="ImageEnhancement.NoRecordsFound" xml:space="preserve">
+    <value>No database forms found to process.</value>
+</data>
+
+  <data name="ImageEnhancement.Settings.NotFound" xml:space="preserve">
+    <value>No image processing settings found.</value>
+</data>
+
+  <data name="ImageEnhancement.Completed.Success" xml:space="preserve">
+    <value>Image enhancement completed successfully.</value>
+</data>
+
+  <data name="ImageEnhancement.RecordSaved.Success" xml:space="preserve">
+    <value>Image enhancement queue records saved successfully.</value>
+</data>
+
+  <data name="ImageEnhancement.Queue.Error" xml:space="preserve">
+    <value>Error adding image to enhancement queue.</value>
+</data>
+
+  <data name="ImageEnhancement.General.Error" xml:space="preserve">
+    <value>An error occurred during the image enhancement process.</value>
+</data>
+
+  <data name="ImageEnhancement.ProgressCheck.Error" xml:space="preserve">
+    <value>Error while checking progress bar details.</value>
+</data>
+
+  <data name="ImageEnhancement.Progress.NotFound" xml:space="preserve">
+    <value>Progress bar information not found for the provided folder.</value>
+</data>
+  
+  
+  
+    
+  <data name="ImageProcessingModels.Create.Success" xml:space="preserve">
+    <value>Image Processing Model created successfully.</value>
+  </data>
+  <data name="ImageProcessingModels.Edit.Success" xml:space="preserve">
+    <value>Image Processing Model edited successfully.</value>
+  </data>
+  <data name="ImageProcessingModels.Get.NotFound" xml:space="preserve">
+    <value>Image Processing Model with provided id not found.</value>
+  </data>
+</root>

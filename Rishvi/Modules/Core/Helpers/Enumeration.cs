@@ -1,0 +1,227 @@
+using System.ComponentModel;
+using System.Reflection;
+
+using Humanizer;
+
+namespace Rishvi.Modules.Core.Helpers;
+
+/// <summary>
+/// This class is used to provide helper methods for enumeration.
+/// </summary>
+public static class Enumeration
+{
+    /// <summary>
+    /// Gets the description of the enumeration.
+    /// </summary>
+    /// <typeparam name="TEnum"></typeparam>
+    /// <param name="letterCasing"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    public static List<IdNameDto> GetAll<TEnum>(
+        LetterCasing letterCasing = LetterCasing.Title) where TEnum : struct
+    {
+        var enumerationType = typeof(TEnum);
+
+        if (!enumerationType.IsEnum)
+        {
+            throw new ArgumentException("Enumeration type is expected.");
+        }
+
+        var dictionary = new Dictionary<Guid, string>();
+
+        foreach (Guid value in Enum.GetValues(enumerationType))
+        {
+            var name = Enum.GetName(enumerationType, value);
+            dictionary.Add(value, name);
+        }
+
+        var myList = dictionary.ToList();
+
+        myList.Sort(
+            (pair1, pair2) => string.Compare(pair1.Value, pair2.Value, StringComparison.Ordinal)
+        );
+
+        var list = new List<IdNameDto>();
+
+        myList.ForEach(item =>
+        {
+            list.Add(new IdNameDto { Id = item.Key, Name = item.Value.Humanize(letterCasing) });
+        });
+
+        return list;
+    }
+
+    /// <summary>
+    /// Gets all the enumeration values with integer.
+    /// </summary>
+    /// <typeparam name="TEnum"></typeparam>
+    /// <param name="letterCasing"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    public static List<IdNameIntDto> GetAllWithInt<TEnum>(LetterCasing letterCasing = LetterCasing.Title) where TEnum : struct
+    {
+        var enumerationType = typeof(TEnum);
+
+        if (!enumerationType.IsEnum)
+        {
+            throw new ArgumentException("Enumeration type is expected.");
+        }
+
+        var dictionary = new Dictionary<int, string>();
+
+        foreach (int value in Enum.GetValues(enumerationType))
+        {
+            var name = Enum.GetName(enumerationType, value);
+            dictionary.Add(value, name);
+        }
+
+        var myList = dictionary.ToList();
+
+        myList.Sort(
+            (pair1, pair2) => string.Compare(pair1.Value, pair2.Value, StringComparison.Ordinal)
+        );
+
+        var list = new List<IdNameIntDto>();
+        myList.ForEach(item =>
+        {
+            list.Add(new IdNameIntDto { Id = item.Key, Name = item.Value.Humanize(letterCasing) });
+        });
+
+        return list;
+    }
+
+    /// <summary>
+    /// Gets all the enumeration values with description.
+    /// </summary>
+    /// <typeparam name="TEnum"></typeparam>
+    /// <param name="letterCasing"></param>
+    /// <returns></returns>
+    /// <exception cref="ArgumentException"></exception>
+    public static List<IdNameDescriptionDto> GetDescriptionAll<TEnum>(
+        LetterCasing letterCasing = LetterCasing.Title) where TEnum : struct
+    {
+        var enumerationType = typeof(TEnum);
+
+        if (!enumerationType.IsEnum)
+        {
+            throw new ArgumentException("Enumeration type is expected.");
+        }
+
+        var dictionary = new Dictionary<int, string>();
+
+        foreach (int value in Enum.GetValues(enumerationType))
+        {
+            var name = enumerationType.GetEnumName(value);
+
+            var memInfo = enumerationType.GetMember(name);
+
+            var descriptionAttribute = memInfo[0]
+                .GetCustomAttributes(typeof(DescriptionAttribute), false)
+                .FirstOrDefault() as DescriptionAttribute;
+
+            dictionary.Add(value, descriptionAttribute != null ? descriptionAttribute.Description : name);
+        }
+
+        var myList = dictionary.ToList();
+
+        myList.Sort(
+            (pair1, pair2) => string.Compare(pair1.Value, pair2.Value, StringComparison.Ordinal)
+        );
+
+        var list = new List<IdNameDescriptionDto>();
+        myList.ForEach(item => list.Add(new IdNameDescriptionDto { Id = item.Key, Description = item.Value }));
+
+        return list;
+    }
+
+    ///<summary>Finds the index of the first item matching an expression in an enumerable.</summary>
+    ///<param name="items">The enumerable to search.</param>
+    ///<param name="predicate">The expression to test the items against.</param>
+    ///<returns>The index of the first matching item, or -1 if no items match.</returns>
+    public static int FindIndex<T>(this IEnumerable<T> items, Func<T, bool> predicate)
+    {
+        ArgumentNullException.ThrowIfNull(items);
+
+        ArgumentNullException.ThrowIfNull(predicate);
+
+        var retVal = 0;
+        foreach (var item in items)
+        {
+            if (predicate(item))
+            {
+                return retVal;
+            }
+
+            retVal++;
+        }
+
+        return -1;
+    }
+
+    ///<summary>Finds the index of the first occurrence of an item in an enumerable.</summary>
+    ///<param name="items">The enumerable to search.</param>
+    ///<param name="item">The item to find.</param>
+    ///<returns>The index of the first matching item, or -1 if the item was not found.</returns>
+    public static int IndexOf<T>(this IEnumerable<T> items, T item)
+    {
+        return items.FindIndex(i => EqualityComparer<T>.Default.Equals(item, i));
+    }
+
+    /// <summary>
+    /// Gets the values of the enumeration.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public static List<IdNameDto> GetValues<T>()
+    {
+        var values = new List<IdNameDto>();
+        foreach (var itemType in Enum.GetValues(typeof(T)))
+        {
+            //For each value of this enumeration, add a new EnumValue instance
+            values.Add(new IdNameDto()
+            {
+                Name = Enum.GetName(typeof(T), itemType).Humanize(LetterCasing.Title),
+                Id = (Guid)itemType
+            });
+        }
+
+        return values;
+    }
+
+    /// <summary>
+    /// Gets the enum name.
+    /// </summary>
+    /// <param name="value"></param>
+    /// <returns></returns>
+    public static string GetEnumDescription(Enum value)
+    {
+        FieldInfo fi = value.GetType().GetField(value.ToString());
+
+        DescriptionAttribute[] attributes =
+            (DescriptionAttribute[])fi.GetCustomAttributes(typeof(DescriptionAttribute), false);
+
+        return attributes != null && attributes.Length > 0
+            ? attributes[0].Description
+            : value.ToString();
+    }
+
+    /// <summary>
+    /// Gets the enum dictionary.
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    /// <returns></returns>
+    public static Dictionary<string, int> GetEnumDictionary<T>()
+    {
+        var keyPairsDictionary = new Dictionary<string, int>();
+        foreach (var name in Enum.GetNames(typeof(T)))
+        {
+            //For each value of this enumeration, add a new EnumValue instance
+            if (!keyPairsDictionary.ContainsKey(name))
+            {
+                keyPairsDictionary.Add(name, (int)Enum.Parse(typeof(T), name));
+            }
+        }
+
+        return keyPairsDictionary;
+    }
+}
